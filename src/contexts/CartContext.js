@@ -1,0 +1,4 @@
+import React, { createContext, useContext, useMemo, useState } from 'react';
+const CartContext = createContext(null);
+export function CartProvider({ children }) { const [items, setItems] = useState([]); const value = useMemo(() => ({ items, addBook: (book) => setItems((current) => { const found = current.find((item) => item.book.id === book.id); return found ? current.map((item) => item.book.id === book.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { book, quantity: 1 }]; }), setQuantity: (bookId, quantity) => setItems((current) => quantity <= 0 ? current.filter((item) => item.book.id !== bookId) : current.map((item) => item.book.id === bookId ? { ...item, quantity } : item)), removeBook: (bookId) => setItems((current) => current.filter((item) => item.book.id !== bookId)) }), [items]); return <CartContext.Provider value={value}>{children}</CartContext.Provider>; }
+export const useCart = () => useContext(CartContext);
